@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bullying Awareness Games</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+  }
+
+  .games-container {
+    max-width: 850px;
+    margin: auto;
+  }
+
+  .game-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  }
+
+  h1 {
+    text-align: center;
+    color: #1d4ed8;
+  }
+
+  h2 {
+    color: #1d4ed8;
+  }
+
+  .description {
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  .progress {
+    background: #e2e8f0;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #3b82f6;
+    transition: width 0.3s;
+  }
+
+  .score {
+    font-weight: bold;
+    color: #2563eb;
+    margin: 12px 0;
+  }
+
+  .scenario {
+    background: #eff6ff;
+    padding: 18px;
+    border-radius: 12px;
+    line-height: 1.7;
+    margin: 15px 0;
+  }
+
+  .options {
+    display: grid;
+    gap: 12px;
+  }
+
+  button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 10px;
+    padding: 14px 18px;
+    transition: 0.2s;
+  }
+
+  .option-btn {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    text-align: left;
+    color: #1e293b;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+    opacity: 0.9;
+  }
+
+  .correct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+  }
+
+  .incorrect {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+  }
+
+  .feedback {
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.good {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .feedback.bad {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .primary-btn {
+    background: #2563eb;
+    color: white;
+    margin-top: 15px;
+  }
+
+  .primary-btn:hover {
+    background: #1d4ed8;
+  }
+
+  .restart-btn {
+    background: #64748b;
+    color: white;
+    margin-top: 15px;
+  }
+
+  .result {
+    text-align: center;
+    padding: 20px;
+    display: none;
+  }
+
+  .result.show {
+    display: block;
+  }
+
+  .result-score {
+    font-size: 42px;
+    font-weight: bold;
+    color: #2563eb;
+  }
+
+  .question-label {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 12px;
+    }
+
+    .game-card {
+      padding: 18px;
+    }
+
+    button {
+      font-size: 15px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="games-container">
+
+<h1>🎮 Bullying Awareness Games</h1>
+
+<p class="description" style="text-align:center">
+  Learn how to recognize bullying, make safe choices,
+  and support others through these interactive games.
+</p>
+
+
+<!-- ================================= -->
+<!-- GAME 1: DECISION-MAKING STORY -->
+<!-- ================================= -->
+
+<section class="game-card" id="game1">
+
+<h2>Game 1: Stand Up or Stay Silent?</h2>
+
+<p class="description">
+  You are a student witnessing different situations at school.
+  Choose the best action to help make your school safer.
+</p>
+
+<div id="storyScreen">
+
+<div class="score">
+  Score: <span id="storyScore">0</span>
+</div>
+
+<div class="question-label" id="storyProgress"></div>
+
+<div class="progress">
+  <div class="progress-bar" id="storyBar"></div>
+</div>
+
+<div class="scenario" id="storyScenario"></div>
+
+<div class="options" id="storyOptions"></div>
+
+<div class="feedback" id="storyFeedback"></div>
+
+<button class="primary-btn hidden" id="storyNext"
+  onclick="nextStory()">
+  Next Situation →
+</button>
+
+</div>
+
+<div class="result" id="storyResult">
+
+<h2>Story Completed!</h2>
+
+<div class="result-score" id="storyFinalScore"></div>
+
+<p id="storyRating"></p>
+
+<p id="storyAdvice"></p>
+
+<button class="primary-btn" onclick="restartStory()">
+  Play Again
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- GAME 2: BULLYING DETECTOR -->
+<!-- ================================= -->
+
+<section class="game-card" id="game2">
+
+<h2>Game 2: Bullying Detector 🔎</h2>
+
+<p class="description">
+  Read each situation carefully. Decide whether it describes
+  bullying, ordinary conflict, or harmless behaviour.
+</p>
+
+<div id="quizScreen">
+
+<div class="score">
+  Score: <span id="quizScore">0</span>
+</div>
+
+<div class="question-label" id="quizProgress"></div>
+
+<div class="progress">
+  <div class="progress-bar" id="quizBar"></div>
+</div>
+
+<div class="scenario" id="quizScenario"></div>
+
+<div class="options" id="quizOptions"></div>
+
+<div class="feedback" id="quizFeedback"></div>
+
+<button class="primary-btn hidden" id="quizNext"
+  onclick="nextQuiz()">
+  Next Question →
+</button>
+
+</div>
+
+<div class="result" id="quizResult">
+
+<h2>Challenge Completed!</h2>
+
+<div class="result-score" id="quizFinalScore"></div>
+
+<p id="quizRating"></p>
+
+<p id="quizAdvice"></p>
+
+<button class="primary-btn" onclick="restartQuiz()">
+  Play Again
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =================================
+   GAME 1 DATA
+================================= */
+
+const storyData = [
+
+{
+scenario:
+"During lunch, you notice a group of students repeatedly making fun of a classmate's appearance. The classmate looks uncomfortable and stops talking.",
+
+options: [
+{
+text: "Laugh along so the group doesn't target you.",
+points: 0,
+feedback:
+"Laughing along may encourage the behaviour and make the classmate feel even more isolated."
+},
+{
+text: "Tell them calmly that the comments are not okay, if it is safe to do so, and check on the classmate afterward.",
+points: 3,
+feedback:
+"Good choice! You discourage the harmful behaviour and show support without escalating the situation."
+},
+{
+text: "Record the situation and upload it online.",
+points: 0,
+feedback:
+"Posting the incident online could embarrass the classmate further and spread the harmful behaviour."
+}
+]
+},
+
+{
+scenario:
+"A classmate tells you that someone has been sending them mean messages repeatedly in a group chat.",
+
+options: [
+{
+text: "Tell them to ignore it because online messages are not serious.",
+points: 0,
+feedback:
+"Online harassment can affect someone's wellbeing. Dismissing their feelings may make them less likely to seek support."
+},
+{
+text: "Forward the messages to more classmates so everyone can see.",
+points: 0,
+feedback:
+"Forwarding harmful messages can spread the harassment further. Avoid sharing them unnecessarily."
+},
+{
+text: "Listen to them, encourage them to save evidence, block or report the sender, and seek help from a trusted adult.",
+points: 3,
+feedback:
+"Excellent! You provide emotional support and suggest practical, safer steps."
+}
+]
+},
+
+{
+scenario:
+"You see a student being excluded from a group activity repeatedly, while classmates make comments about not wanting them around.",
+
+options: [
+{
+text: "Invite the student to join you, if appropriate, and inform a teacher about the repeated exclusion.",
+points: 3,
+feedback:
+"Great! Including someone can help them feel supported, and informing a teacher may help address the repeated behaviour."
+},
+{
+text: "Stay away because it is none of your business.",
+points: 0,
+feedback:
+"Doing nothing may leave the student feeling alone. You can help safely by offering support or telling someone responsible."
+},
+{
+text: "Force everyone to include the student by arguing with the group.",
+points: 1,
+feedback:
+"Your intention is good, but an argument could make the situation worse. Try a calm approach and involve a trusted adult."
+}
+]
+},
+
+{
+scenario:
+"A student who has been bullying others approaches you and asks you to keep their behaviour secret after a teacher begins investigating.",
+
+options: [
+{
+text: "Promise to keep everything secret no matter what.",
+points: 0,
+feedback:
+"Keeping harmful behaviour secret can prevent someone from getting help. You should not promise secrecy about safety concerns."
+},
+{
+text: "Tell a trusted teacher or counselor what you know and let them handle the situation.",
+points: 3,
+feedback:
+"Correct! Responsible adults can investigate fairly and help everyone involved."
+},
+{
+text: "Threaten to bully them back so they stop.",
+points: 0,
+feedback:
+"Responding with bullying can escalate the situation and create more harm."
+}
+]
+}
+
+];
+
+
+/* =================================
+   GAME 1 LOGIC
+================================= */
+
+let storyIndex = 0;
+let storyScore = 0;
+let storyAnswered = false;
+
+function loadStory() {
+
+  storyAnswered = false;
+
+  const item = storyData[storyIndex];
+
+  document.getElementById("storyProgress").textContent =
+    `Situation ${storyIndex + 1} of ${storyData.length}`;
+
+  document.getElementById("storyBar").style.width =
+    `${(storyIndex / storyData.length) * 100}%`;
+
+  document.getElementById("storyScenario").textContent =
+    item.scenario;
+
+  document.getElementById("storyFeedback").className = "feedback";
+  document.getElementById("storyFeedback").textContent = "";
+
+  document.getElementById("storyNext").classList.add("hidden");
+
+  const container = document.getElementById("storyOptions");
+  container.innerHTML = "";
+
+  item.options.forEach((option, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "option-btn";
+    button.textContent = option.text;
+
+    button.onclick = () => chooseStory(index);
+
+    container.appendChild(button);
+
+  });
+
+}
+
+function chooseStory(index) {
+
+  if (storyAnswered) return;
+
+  storyAnswered = true;
+
+  const item = storyData[storyIndex];
+  const selected = item.options[index];
+
+  storyScore += selected.points;
+
+  document.getElementById("storyScore").textContent =
+    storyScore;
+
+  const buttons =
+    document.querySelectorAll("#storyOptions button");
+
+  buttons.forEach((button, i) => {
+
+    button.disabled = true;
+
+    if (item.options[i].points === 3) {
+      button.classList.add("correct");
+    }
+
+    if (i === index && selected.points < 3) {
+      button.classList.add("incorrect");
+    }
+
+  });
+
+  const feedback =
+    document.getElementById("storyFeedback");
+
+  feedback.textContent = selected.feedback;
+
+  feedback.className =
+    "feedback show " +
+    (selected.points === 3 ? "good" : "bad");
+
+  document.getElementById("storyNext")
+    .classList.remove("hidden");
+
+  document.getElementById("storyNext").textContent =
+    storyIndex === storyData.length - 1
+    ? "See Results →"
+    : "Next Situation →";
+
+}
+
+function nextStory() {
+
+  storyIndex++;
+
+  if (storyIndex < storyData.length) {
+
+    loadStory();
+
+  } else {
+
+    showStoryResult();
+
+  }
+
+}
+
+function showStoryResult() {
+
+  document.getElementById("storyScreen")
+    .classList.add("hidden");
+
+  const result = document.getElementById("storyResult");
+
+  result.classList.add("show");
+
+  document.getElementById("storyBar").style.width = "100%";
+
+  document.getElementById("storyFinalScore").textContent =
+    `${storyScore} / 12`;
+
+  let rating, advice;
+
+  if (storyScore >= 10) {
+
+    rating = "🌟 Bullying Awareness Champion!";
+
+    advice =
+      "You demonstrate strong awareness and know how to support others while prioritizing safety.";
+
+  } else if (storyScore >= 6) {
+
+    rating = "👍 Good Effort!";
+
+    advice =
+      "You understand many safe responses. Continue learning how to support others and seek help when needed.";
+
+  } else {
+
+    rating = "📚 Keep Learning!";
+
+    advice =
+      "Every situation is a chance to learn. Remember to avoid encouraging bullying, support affected students, and report concerns to a trusted adult.";
+
+  }
+
+  document.getElementById("storyRating").textContent =
+    rating;
+
+  document.getElementById("storyAdvice").textContent =
+    advice;
+
+}
+
+function restartStory() {
+
+  storyIndex = 0;
+  storyScore = 0;
+
+  document.getElementById("storyScore").textContent = "0";
+
+  document.getElementById("storyResult")
+    .classList.remove("show");
+
+  document.getElementById("storyScreen")
+    .classList.remove("hidden");
+
+  loadStory();
+
+}
+
+
+/* =================================
+   GAME 2 DATA
+================================= */
+
+/*
+  Answers:
+  0 = Bullying
+  1 = Conflict
+  2 = Harmless behaviour
+*/
+
+const quizData = [
+
+{
+scenario:
+"A student repeatedly insults a classmate every day and encourages others to laugh at them.",
+
+answer: 0,
+
+explanation:
+"This is bullying because the behaviour is repeated and intended to hurt or humiliate someone."
+},
+
+{
+scenario:
+"Two friends disagree once about which game to play. Both express their opinions and eventually compromise.",
+
+answer: 1,
+
+explanation:
+"This is an ordinary conflict. People can disagree without bullying, especially when neither person is repeatedly targeting the other."
+},
+
+{
+scenario:
+"A classmate gives you a friendly compliment about your presentation and congratulates you.",
+
+answer: 2,
+
+explanation:
+"This is harmless and positive behaviour. Compliments and encouragement help create a supportive environment."
+},
+
+{
+scenario:
+"Someone repeatedly creates fake accounts to send insulting messages to the same student.",
+
+answer: 0,
+
+explanation:
+"This is cyberbullying. Repeated online harassment can cause harm even when the sender hides behind fake accounts."
+},
+
+{
+scenario:
+"Two students disagree about a project, and both respectfully explain their ideas before deciding together.",
+
+answer: 1,
+
+explanation:
+"This is a disagreement, not necessarily bullying. Both students can express their views and work toward a solution."
+},
+
+{
+scenario:
+"A student shares an embarrassing photo of a classmate in a group chat to make others laugh, even after being asked to stop.",
+
+answer: 0,
+
+explanation:
+"This is harmful behaviour and may be cyberbullying, especially when it targets someone and continues despite requests to stop."
+},
+
+{
+scenario:
+"A classmate notices you sitting alone and asks whether you would like to join their table.",
+
+answer: 2,
+
+explanation:
+"This is a kind and inclusive action. Inviting someone to join can help them feel welcome."
+},
+
+{
+scenario:
+"A group repeatedly refuses to let one student join activities and makes hurtful remarks whenever the student approaches.",
+
+answer: 0,
+
+explanation:
+"Repeated exclusion combined with hurtful remarks may be relational bullying. It is important to support the student and tell a trusted adult."
+}
+
+];
+
+const quizLabels = [
+  "Bullying",
+  "Conflict",
+  "Harmless Behaviour"
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+
+/* =================================
+   GAME 2 LOGIC
+================================= */
+
+function loadQuiz() {
+
+  quizAnswered = false;
+
+  const item = quizData[quizIndex];
+
+  document.getElementById("quizProgress").textContent =
+    `Question ${quizIndex + 1} of ${quizData.length}`;
+
+  document.getElementById("quizBar").style.width =
+    `${(quizIndex / quizData.length) * 100}%`;
+
+  document.getElementById("quizScenario").textContent =
+    item.scenario;
+
+  document.getElementById("quizFeedback").className =
+    "feedback";
+
+  document.getElementById("quizFeedback").textContent = "";
+
+  document.getElementById("quizNext").classList.add("hidden");
+
+  const container =
+    document.getElementById("quizOptions");
+
+  container.innerHTML = "";
+
+  quizLabels.forEach((label, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "option-btn";
+    button.textContent = label;
+
+    button.onclick = () => chooseQuiz(index);
+
+    container.appendChild(button);
+
+  });
+
+}
+
+function chooseQuiz(index) {
+
+  if (quizAnswered) return;
+
+  quizAnswered = true;
+
+  const item = quizData[quizIndex];
+
+  const correct = index === item.answer;
+
+  if (correct) quizScore++;
+
+  document.getElementById("quizScore").textContent =
+    quizScore;
+
+  const buttons =
+    document.querySelectorAll("#quizOptions button");
+
+  buttons.forEach((button, i) => {
+
+    button.disabled = true;
+
+    if (i === item.answer) {
+      button.classList.add("correct");
+    }
+
+    if (i === index && !correct) {
+      button.classList.add("incorrect");
+    }
+
+  });
+
+  const feedback =
+    document.getElementById("quizFeedback");
+
+  feedback.textContent =
+    (correct ? "✅ Correct! " : "❌ Not quite. ") +
+    item.explanation;
+
+  feedback.className =
+    "feedback show " +
+    (correct ? "good" : "bad");
+
+  document.getElementById("quizNext")
+    .classList.remove("hidden");
+
+  document.getElementById("quizNext").textContent =
+    quizIndex === quizData.length - 1
+    ? "See Results →"
+    : "Next Question →";
+
+}
+
+function nextQuiz() {
+
+  quizIndex++;
+
+  if (quizIndex < quizData.length) {
+
+    loadQuiz();
+
+  } else {
+
+    showQuizResult();
+
+  }
+
+}
+
+function showQuizResult() {
+
+  document.getElementById("quizScreen")
+    .classList.add("hidden");
+
+  document.getElementById("quizResult")
+    .classList.add("show");
+
+  document.getElementById("quizBar").style.width = "100%";
+
+  document.getElementById("quizFinalScore").textContent =
+    `${quizScore} / ${quizData.length}`;
+
+  let rating, advice;
+
+  if (quizScore >= 7) {
+
+    rating = "🏆 Excellent! You're a Bullying Detector Expert!";
+
+    advice =
+      "You can recognize bullying and distinguish it from ordinary conflict. Continue spreading awareness and kindness.";
+
+  } else if (quizScore >= 5) {
+
+    rating = "👏 Well Done!";
+
+    advice =
+      "You have a good understanding of bullying. Keep practicing so you can identify different situations accurately.";
+
+  } else {
+
+    rating = "📖 Keep Practicing!";
+
+    advice =
+      "Keep learning about repeated harmful behaviour, conflict, and positive interactions. Your awareness can help make school safer.";
+
+  }
+
+  document.getElementById("quizRating").textContent =
+    rating;
+
+  document.getElementById("quizAdvice").textContent =
+    advice;
+
+}
+
+function restartQuiz() {
+
+  quizIndex = 0;
+  quizScore = 0;
+
+  document.getElementById("quizScore").textContent = "0";
+
+  document.getElementById("quizResult")
+    .classList.remove("show");
+
+  document.getElementById("quizScreen")
+    .classList.remove("hidden");
+
+  loadQuiz();
+
+}
+
+
+/* =================================
+   INITIALIZE GAMES
+================================= */
+
+loadStory();
+loadQuiz();
+
+</script>
+
+</body>
+</html>
